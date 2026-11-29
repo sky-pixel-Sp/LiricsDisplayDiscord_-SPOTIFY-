@@ -103,7 +103,8 @@ public partial class OnboardingWindow : Window
         indicator.BorderBrush = isActive ? active : border;
         indicator.Background = isActive ? activeBackground : MediaBrushes.Transparent;
         if (indicator.Child is StackPanel stack &&
-            stack.Children.FirstOrDefault() is TextBlock number)
+            stack.Children.Count > 0 &&
+            stack.Children[0] is TextBlock number)
         {
             number.Foreground = isActive ? active : muted;
         }
