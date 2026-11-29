@@ -12,6 +12,8 @@ using SkyLyrics.Core.Lyrics;
 using SkyLyrics.Core.Playback;
 using SkyLyrics.Infrastructure.Lyrics;
 using Button = System.Windows.Controls.Button;
+using Control = System.Windows.Controls.Control;
+using ProgressBar = System.Windows.Controls.ProgressBar;
 using Color = System.Windows.Media.Color;
 using FontFamily = System.Windows.Media.FontFamily;
 using HorizontalAlignment = System.Windows.HorizontalAlignment;
