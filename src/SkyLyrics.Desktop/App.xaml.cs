@@ -113,6 +113,28 @@ public partial class App : System.Windows.Application
                 preferences.Current.ReduceMotion
                     ? TimeSpan.Zero
                     : TimeSpan.FromMilliseconds(preferences.Current.LyricAnimationLeadMilliseconds));
+
+            if (!preferences.Current.HasCompletedOnboarding)
+            {
+                // The splash has done its job. Keep first-run onboarding focused and interactive.
+                if (_splash is { IsVisible: true })
+                {
+                    _splash.Close();
+                }
+                _splash = null;
+
+                var onboarding = new OnboardingWindow(
+                    preferences,
+                    _host.Services.GetRequiredService<ISelectablePlaybackSessionSource>());
+                var onboardingResult = onboarding.ShowDialog();
+
+                // Closing the onboarding window is treated as Skip, so the user can still reach Home.
+                if (onboardingResult != true)
+                {
+                    await preferences.SaveAsync(preferences.Current with { HasCompletedOnboarding = true });
+                }
+            }
+
             ThemeManager.Apply(preferences.Current.Theme);
             var activeProfile = preferences.Current.Customization.Profiles
                 .First(profile => string.Equals(

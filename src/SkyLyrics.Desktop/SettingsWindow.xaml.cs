@@ -64,7 +64,12 @@ public partial class SettingsWindow : Window
     private void LoadPreferences()
     {
         var current = _preferences.Current;
-        ThemeCombo.SelectedIndex = string.Equals(current.Theme, "Light", StringComparison.OrdinalIgnoreCase) ? 1 : 0;
+        ThemeCombo.SelectedIndex = current.Theme switch
+        {
+            "Light" => 1,
+            "System" => 2,
+            _ => 0
+        };
         ThemeProfileCombo.ItemsSource = current.Customization.Profiles;
         ThemeProfileCombo.SelectedValue = current.Customization.ActiveProfileId;
         ReduceMotionCheck.IsChecked = current.ReduceMotion;
@@ -137,7 +142,12 @@ public partial class SettingsWindow : Window
             return;
         }
 
-        var theme = (ThemeCombo.SelectedItem as ComboBoxItem)?.Content?.ToString() ?? "Dark";
+        var theme = (ThemeCombo.SelectedItem as ComboBoxItem)?.Content?.ToString() switch
+        {
+            "Light" => "Light",
+            "Follow Windows" => "System",
+            _ => "Dark"
+        };
         var customization = _preferences.Current.Customization with
         {
             ActiveProfileId = ThemeProfileCombo.SelectedValue as string ?? "sage"

@@ -23,7 +23,7 @@
                         <TextBlock Text="Choose your surface" FontSize="16" FontWeight="SemiBold" Margin="0,7,0,13" />
                         <TextBlock Text="Base mode" FontSize="11" Foreground="{DynamicResource SecondaryText}" Margin="0,0,0,6" />
                         <ComboBox x:Name="ThemeCombo" HorizontalAlignment="Stretch" MinHeight="34">
-                            <ComboBoxItem Content="Dark" /><ComboBoxItem Content="Light" />
+                            <ComboBoxItem Content="Dark" /><ComboBoxItem Content="Light" /><ComboBoxItem Content="Follow Windows" />
                         </ComboBox>
                         <TextBlock Text="Color profile" FontSize="11" Foreground="{DynamicResource SecondaryText}" Margin="0,12,0,6" />
                         <ComboBox x:Name="ThemeProfileCombo" HorizontalAlignment="Stretch" MinHeight="34"

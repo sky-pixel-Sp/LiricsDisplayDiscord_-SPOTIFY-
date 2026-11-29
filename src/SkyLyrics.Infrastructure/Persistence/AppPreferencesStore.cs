@@ -39,6 +39,9 @@ public sealed class AppPreferencesStore : IAppPreferencesStore, IHostedService
         {
             if (!File.Exists(_path))
             {
+                // A missing settings file identifies a genuinely new local installation.
+                // Existing settings files deserialize the property default as true, preserving upgrades.
+                Volatile.Write(ref _current, new AppPreferences { HasCompletedOnboarding = false });
                 return;
             }
 

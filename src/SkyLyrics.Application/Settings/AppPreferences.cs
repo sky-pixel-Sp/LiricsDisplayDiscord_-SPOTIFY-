@@ -11,6 +11,8 @@ public sealed record LocalTranslationPreference(
 public sealed record AppPreferences
 {
     public string Theme { get; init; } = "Dark";
+    // Existing installations default to complete; a missing settings file is explicitly first-run.
+    public bool HasCompletedOnboarding { get; init; } = true;
     public int SyncOffsetMilliseconds { get; init; }
     public string? SelectedMediaSessionSourceAppUserModelId { get; init; }
     public bool ReduceMotion { get; init; }
@@ -36,7 +38,11 @@ public sealed record AppPreferences
         var id = (DiscordApplicationId ?? string.Empty).Trim();
         return this with
         {
-            Theme = string.Equals(Theme, "Light", StringComparison.OrdinalIgnoreCase) ? "Light" : "Dark",
+            Theme = string.Equals(Theme, "Light", StringComparison.OrdinalIgnoreCase)
+                ? "Light"
+                : string.Equals(Theme, "System", StringComparison.OrdinalIgnoreCase)
+                    ? "System"
+                    : "Dark",
             SyncOffsetMilliseconds = Math.Clamp(SyncOffsetMilliseconds, -500, 500),
             LyricAnimationLeadMilliseconds = Math.Clamp(LyricAnimationLeadMilliseconds, 60, 120),
             CinematicQualityTier = CinematicQualityTier is "cinematic" or "balanced" or "lite" or "reduced"

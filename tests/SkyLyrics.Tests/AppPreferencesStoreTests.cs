@@ -9,6 +9,65 @@ namespace SkyLyrics.Tests;
 public sealed class AppPreferencesStoreTests
 {
     [Fact]
+    public void Normalize_PreservesSystemThemeAndOnboardingState()
+    {
+        var preferences = new AppPreferences
+        {
+            Theme = "System",
+            HasCompletedOnboarding = false
+        }.Normalize();
+
+        Assert.Equal("System", preferences.Theme);
+        Assert.False(preferences.HasCompletedOnboarding);
+    }
+
+    [Fact]
+    public async Task PreferencesStore_MissingSettingsFileMarksFirstRun()
+    {
+        var directory = Path.Combine(Path.GetTempPath(), "SkyLyricsTests", Guid.NewGuid().ToString("N"));
+        var path = Path.Combine(directory, "settings.json");
+        var store = new AppPreferencesStore(NullLogger<AppPreferencesStore>.Instance, path);
+
+        try
+        {
+            await store.StartAsync(CancellationToken.None);
+            Assert.False(store.Current.HasCompletedOnboarding);
+        }
+        finally
+        {
+            store.Dispose();
+            if (Directory.Exists(directory))
+            {
+                Directory.Delete(directory, recursive: true);
+            }
+        }
+    }
+
+    [Fact]
+    public async Task PreferencesStore_LegacySettingsWithoutOnboardingFlagDoNotTriggerFirstRun()
+    {
+        var directory = Path.Combine(Path.GetTempPath(), "SkyLyricsTests", Guid.NewGuid().ToString("N"));
+        var path = Path.Combine(directory, "settings.json");
+        Directory.CreateDirectory(directory);
+        await File.WriteAllTextAsync(path, "{\"Theme\":\"Dark\",\"SyncOffsetMilliseconds\":0}");
+        var store = new AppPreferencesStore(NullLogger<AppPreferencesStore>.Instance, path);
+
+        try
+        {
+            await store.StartAsync(CancellationToken.None);
+            Assert.True(store.Current.HasCompletedOnboarding);
+        }
+        finally
+        {
+            store.Dispose();
+            if (Directory.Exists(directory))
+            {
+                Directory.Delete(directory, recursive: true);
+            }
+        }
+    }
+
+    [Fact]
     public void Normalize_ClampsOffsetAndPortAndDisablesInvalidDiscordApplicationId()
     {
         var preferences = new AppPreferences
