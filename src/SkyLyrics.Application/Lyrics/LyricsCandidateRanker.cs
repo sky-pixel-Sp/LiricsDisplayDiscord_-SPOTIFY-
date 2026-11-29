@@ -44,6 +44,10 @@ public static class LyricsCandidateRanker
                 {
                     score += 10;
                 }
+                else if (!validation.AlbumMatches)
+                {
+                    score -= 25;
+                }
 
                 if (validation.DurationMatches)
                 {

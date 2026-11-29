@@ -134,7 +134,7 @@ public sealed class SyncSchedulerTests
     }
 
     [Fact]
-    public void IncomingLineEntersNinetyMillisecondsBeforeItsSourceTimestamp()
+    public void IncomingLineChangesExactlyAtItsSourceTimestampByDefault()
     {
         var time = new ManualTimeProvider();
         using var scheduler = new SyncScheduler(time);
@@ -142,19 +142,11 @@ public sealed class SyncSchedulerTests
         scheduler.UpdateLyrics(Document(
             new LyricLine("First", TimeSpan.FromSeconds(1)),
             new LyricLine("Second", TimeSpan.FromSeconds(2))));
-
-        time.Advance(TimeSpan.FromMilliseconds(1909));
+        time.Advance(TimeSpan.FromMilliseconds(1999));
         Assert.Equal("First", scheduler.Current.ActiveLine?.Text);
         Assert.Equal(0, scheduler.Current.ActiveLineIndex);
-
         time.Advance(TimeSpan.FromMilliseconds(1));
         Assert.Equal("Second", scheduler.Current.ActiveLine?.Text);
-        Assert.Equal(1, scheduler.Current.ActiveLineIndex);
-
-        time.Advance(TimeSpan.FromMilliseconds(89));
-        Assert.Equal(1, scheduler.Current.ActiveLineIndex);
-
-        time.Advance(TimeSpan.FromMilliseconds(1));
         Assert.Equal(1, scheduler.Current.ActiveLineIndex);
     }
 

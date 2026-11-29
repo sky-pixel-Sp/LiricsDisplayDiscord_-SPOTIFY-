@@ -26,7 +26,8 @@ public sealed class SyncScheduler : IDisposable
     private PlaybackSnapshot? _playback;
     private LyricsDocument? _lyrics;
     private TimeSpan _offset;
-    private TimeSpan _lineAnimationLeadTime = TimeSpan.FromMilliseconds(90);
+    // Do not promote the upcoming lyric before its actual source timestamp.
+    private TimeSpan _lineAnimationLeadTime = TimeSpan.Zero;
     private long _revision;
     private SceneState _current = SceneState.Empty;
     private bool _disposed;

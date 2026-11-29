@@ -9,6 +9,7 @@ public sealed record LyricsMatchValidationResult(
     bool ArtistMatches,
     bool ArtistMatchedPartially,
     bool DurationMatches,
+    bool AlbumMatches,
     double? DurationDifferenceSeconds,
     string Reason);
 
@@ -18,14 +19,6 @@ public static class LyricsMatchValidator
 
     private static readonly Regex FeaturingTagRegex = new(
         @"[\(\[]\s*(?:feat(?:uring)?|ft)\.?\s+[^)\]]*[)\]]",
-        RegexOptions.IgnoreCase | RegexOptions.CultureInvariant | RegexOptions.Compiled);
-
-    private static readonly Regex RemasterTagRegex = new(
-        @"(?:\s*[-–—]\s*|\s+)?(?:\(\s*|\[\s*)?remaster(?:ed)?(?:\s+(?:19|20)\d{2})?\s*(?:\)|\])?",
-        RegexOptions.IgnoreCase | RegexOptions.CultureInvariant | RegexOptions.Compiled);
-
-    private static readonly Regex VersionTagRegex = new(
-        @"[\(\[]\s*(?:versions?|live)\s*[)\]]",
         RegexOptions.IgnoreCase | RegexOptions.CultureInvariant | RegexOptions.Compiled);
 
     private static readonly Regex ArtistCreditSeparatorRegex = new(
@@ -50,6 +43,12 @@ public static class LyricsMatchValidator
             document.Artist,
             out var artistMatchedPartially);
 
+        var expectedAlbum = NormalizeMetadata(signature.Album);
+        var actualAlbum = NormalizeMetadata(document.Album);
+        // Album metadata is optional, but a differing album on both sides can indicate another release.
+        var albumMatches = expectedAlbum.Length == 0 || actualAlbum.Length == 0 ||
+                           StringComparer.Ordinal.Equals(expectedAlbum, actualAlbum);
+
         double? durationDifference = null;
         var durationMatches = false;
         if (signature.Duration is { } expectedDuration &&
@@ -69,6 +68,7 @@ public static class LyricsMatchValidator
                 : artistMatchedPartially
                     ? "Artis cocok sebagian (kolaborasi)"
                     : "Artis cocok",
+            albumMatches ? "Album cocok atau tidak tersedia" : "Album berbeda",
             durationDifference is null
                 ? "Durasi tidak tersedia"
                 : durationMatches
@@ -77,11 +77,12 @@ public static class LyricsMatchValidator
         };
 
         return new LyricsMatchValidationResult(
-            titleMatches && artistMatches && durationMatches,
+            titleMatches && artistMatches && durationMatches && albumMatches,
             titleMatches,
             artistMatches,
             artistMatchedPartially,
             durationMatches,
+            albumMatches,
             durationDifference,
             string.Join(" · ", reasons));
     }
@@ -93,9 +94,8 @@ public static class LyricsMatchValidator
             return string.Empty;
         }
 
+        // Keep recording qualifiers (Live, Remastered, Acoustic, Radio Edit, Remix).
         var normalized = FeaturingTagRegex.Replace(value, " ");
-        normalized = RemasterTagRegex.Replace(normalized, " ");
-        normalized = VersionTagRegex.Replace(normalized, " ");
         return NormalizeMetadata(normalized);
     }
 

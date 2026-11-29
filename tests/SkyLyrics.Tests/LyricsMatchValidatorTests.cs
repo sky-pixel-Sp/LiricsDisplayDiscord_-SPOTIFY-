@@ -24,43 +24,32 @@ public sealed class LyricsMatchValidatorTests
     }
 
     [Fact]
-    public void NormalizesFeaturingRemasterVersionsPunctuationAndAccents()
+    public void NormalizesAccentsAndFeaturingCreditsButPreservesRecordingVariants()
     {
-        var expected = LyricsMatchValidator.NormalizeTitle(
-            "  Café Racer (feat. Guest Artist) - Remastered 2024 (Versions)  ");
+        var expected = LyricsMatchValidator.NormalizeTitle("  Café Racer (feat. Guest Artist)  ");
         var actual = LyricsMatchValidator.NormalizeTitle("Cafe Racer!");
-
         Assert.Equal("cafe racer", expected);
         Assert.Equal(expected, actual);
     }
 
-    [Fact]
-    public void AcceptsRemasteredTitleWhenItsDurationStillMatches()
+    [Theory]
+    [InlineData("Night Drive - Remastered 2011")]
+    [InlineData("Night Drive (Live)")]
+    [InlineData("Night Drive (Acoustic)")]
+    [InlineData("Night Drive - Radio Edit")]
+    public void RejectsDifferentRecordingVariantsEvenWhenDurationIsSimilar(string candidateTitle)
     {
-        var validation = Validate(
-            "Night Drive",
-            "Example Artist",
-            212,
-            "Night Drive - Remastered 2011",
-            "Example Artist",
-            213);
-
-        Assert.True(validation.IsMatch);
+        var validation = Validate("Night Drive", "Example Artist", 212, candidateTitle, "Example Artist", 212);
+        Assert.False(validation.IsMatch);
+        Assert.False(validation.TitleMatches);
     }
 
     [Fact]
     public void RejectsLiveRecordingWhenItsDurationDoesNotMatchTheStudioTrack()
     {
-        var validation = Validate(
-            "Night Drive",
-            "Example Artist",
-            212,
-            "Night Drive (Live)",
-            "Example Artist",
-            238);
-
+        var validation = Validate("Night Drive", "Example Artist", 212, "Night Drive (Live)", "Example Artist", 238);
         Assert.False(validation.IsMatch);
-        Assert.True(validation.TitleMatches);
+        Assert.False(validation.TitleMatches);
         Assert.False(validation.DurationMatches);
     }
 
@@ -96,6 +85,18 @@ public sealed class LyricsMatchValidatorTests
         Assert.True(validation.IsMatch);
         Assert.True(validation.ArtistMatchedPartially);
         Assert.Contains("cocok sebagian", validation.Reason.ToLowerInvariant());
+    }
+
+    [Fact]
+    public void RejectsDifferentAlbumWhenBothTrackAndLyricsProvideAlbumMetadata()
+    {
+        var signature = new LyricsTrackSignature("Night Drive", "Example Artist", "Studio Album", TimeSpan.FromSeconds(212));
+        var document = new LyricsDocument("Night Drive", "Example Artist", "Live Compilation", TimeSpan.FromSeconds(212),
+            false, [new LyricLine("Different recording context", TimeSpan.FromSeconds(1))]);
+        var validation = LyricsMatchValidator.Validate(signature, document);
+        Assert.False(validation.IsMatch);
+        Assert.False(validation.AlbumMatches);
+        Assert.Contains("Album berbeda", validation.Reason);
     }
 
     [Fact]
