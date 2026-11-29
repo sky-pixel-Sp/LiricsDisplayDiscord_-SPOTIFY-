@@ -1,39 +1,46 @@
-# SkyLyrics Desktop 2.3 — Real Asset Edition
+# SkyLyrics Desktop 2.3 — Implementation Status
 
 **Target:** Windows 11 x64 · C# 14 · .NET 10 · WPF  
 **Working branch:** `feature/skylyrics-2.3-real-assets`  
-**Base branch:** `feature/skylyrics-2.2-perfecting`  
-**Last code commit verified by Windows CI:** `48de3a08fd59080f585a8fdcb8ad57aff3cf4bdc`  
-**Windows CI:** run #263 · 2026-11-28 · success
+**Latest source commit:** `fe3f0f67c45014d709a185d71926cbb45bc82353`  
+**Latest passing Windows CI:** run #270 · commit `9039c5f51a7dd507fe65fcc4ff4c4a20db747f96`  
+**Latest commit CI:** run #271 · pending at the time of this status update
 
-## Package status
+## Product status against the master specification
 
-| Package | State | Evidence / remaining work |
+| Area | State | Verified implementation / remaining work |
 |---|---|---|
-| P0 — Audit and inventory | **Completed** | Existing repository visual inventory and provenance gaps documented. |
-| P1 — Original raster backgrounds | **Partial** | One original Aurora Fjord starter package was produced in the working artifact area. It is **not committed to the repository or included in the installer**. Seven other background themes and committed master/display/thumbnail variants remain. |
-| P2 — Real animation assets | **Partial** | WPF preview supports GIF frame playback and MP4/WebM preview with hide/deactivate pause and Reduced Motion guard. No GIF/video/sprite media files are committed, so real animation playback has not been accepted. |
-| P3 — Visualizer and texture collection | Not complete | No visualizer scene pack, light-leak/particle/grain collection, or artwork files are committed. No GSMTC audio samples are fabricated or claimed. |
-| P4 — Asset catalog and browser | **Partial** | Disk discovery, stable IDs, image/GIF header metadata, file size, SHA-256, source/license manifest, category/search/favorites, real-file preview, apply/preview/reset, and missing/corrupt handling are implemented. `WriteCatalogAsync` can export a catalog; the repository catalog remains empty because no media files are committed. |
-| P5 — Native WPF integration | **Partial** | Main navigation opens the separate Asset Library and the main workspace can load a selected raster background from disk. Focus/Karaoke, Mini Player, Game Mode and splash backgrounds are not yet connected. Animation and visualizer preferences are stored but not fully applied to every view. |
-| P6 — Performance and resource management | **Partial** | Preview decodes on demand at bounded widths; GIF/video preview pauses when hidden or inactive and respects Reduced Motion. Full cache policy, safe cleanup, per-window visibility lifecycle, and memory profiling remain. |
-| P7 — Automated tests and installer | **CI passed** | Windows runner #263: Release build success, 187/187 unit tests passed, self-contained win-x64 publish success, Inno Setup success, installer checksum verified, installer and test results uploaded. |
-| P8 — Final acceptance and handoff | Not complete | Physical Windows 11 device acceptance, visual inspection, audio-reactive validation, memory checks and full media library validation remain. |
+| Native platform foundation | Implemented | C# 14, .NET 10 Windows target, native WPF, x64 build and self-contained Windows packaging. |
+| Spotify session integration | Implemented foundation | GSMTC session enumeration, source-identity selection, session-change monitoring, reconnect handling and playback timeline publication exist. Real-device Spotify acceptance remains open. |
+| Lyrics resolution and correctness | Implemented foundation | LRCLIB exact lookup/search, candidate ranking, match validation, LRC and Lyricsfile parsing, SQLite cache, local import and provider retry/rate-limit handling exist. |
+| Playback synchronization | Implemented foundation | PlaybackClock and SyncScheduler anchor lyric position to the media timeline and handle playback state changes. Manual Spotify seek/pause/resume acceptance remains open. |
+| Primary user experience | Partial | Main Live Lyrics workspace, Focus, Mini Player, Library, Settings and Diagnostics exist. Current navigation exposes too many tools as permanent items and does not match the five-destination information architecture. |
+| First-run onboarding | Not implemented | No dedicated three-screen Welcome / Connect to Spotify / Choose your look flow is present in the current source tree. |
+| Word Sync Studio | Not implemented to specification | LyricsEditorWindow is a plain LRC text editor with validation and export. It is not the requested media-timeline-based word timestamp editor with mark-word, nudge, undo/redo and preview. |
+| Library and personalisation | Partial | Cached lyric records and local imports are available. Recent/favourite/collection workflows and full local association UX need acceptance and completion against the master plan. |
+| Appearance, motion and accessibility | Partial | Dark/Light themes, customization, quality settings, shader sources and some Reduced Motion handling exist. Responsive collapse, full accessibility review and consistent motion behavior across every window remain. |
+| Real asset library | Partial | File-based discovery, metadata, SHA-256, category/search/favorites, preview and apply/reset are implemented. Only one low-resolution raster background and one verified thumbnail are currently committed to the library. |
+| Brand and illustration package | Partial | Existing logo SVG, ICO, icons, vector backgrounds, textures and note symbols exist. Onboarding art, empty-state illustrations, full share-card templates and a complete traceable asset pack remain. |
+| Installer and automated build | CI passed on #270 | Release build, 187 unit tests, self-contained win-x64 publish, Inno Setup compile, installer verification and artifact upload passed. Run #271 rebuilds the later thumbnail correction. |
+| Final acceptance | Not complete | Physical Windows 11 install/launch, real Spotify session acceptance, visual review at all target sizes, memory profiling, full asset validation and code-signing readiness remain. |
 
-## Implemented code
+## Real asset status
 
-- Added `AssetLibraryPreferences` with selected background/animation/visualizer IDs, favorites and Low/Balanced/High quality profile.
-- Added `AssetCatalogService` for actual file enumeration, deterministic IDs, file sizes, SHA-256, PNG/JPEG/WebP/GIF metadata, GIF frame count/duration, source/license manifest ingestion, and catalog export.
-- Added native `AssetLibraryWindow` with category selection, search, favorites, real-file preview, media details, apply, preview, reset, quality selection and safe error reporting.
-- Added a separate Asset Library navigation item; the existing lyrics Library remains separate.
-- Added main workspace background loading from `Assets/Library/Backgrounds/{asset-id}.{webp|png|jpg|jpeg}`.
-- Updated project/package metadata and Windows workflow/installer version to 2.3.0-preview.1.
+The current branch contains:
 
-## Windows CI evidence
+- `Assets/Library/Backgrounds/aurora-fjord.jpg` — 384 × 216, 6,710 bytes, SHA-256 `6191043db449c974b625d2ee2d2c23ee1d6b60a1b7e1e390e4eae0d1f3928bcf`.
+- `Assets/Library/Thumbnails/backgrounds_aurora-fjord.jpg` — 320 × 180, 7,795 bytes, SHA-256 `c1c71eeed2dd649fb3feb7c0822d5953fffdd5b48c7bfafed442731c8d2bde00`. This thumbnail was corrected in commit `fe3f0f6`; run #270 predates that correction.
+- `Assets/Library/asset-sources.json` — provenance metadata for the generated Aurora Fjord artwork.
 
-**Run:** #263  
-**Verified implementation commit:** `48de3a08fd59080f585a8fdcb8ad57aff3cf4bdc`  
-**Installer:** `SkyLyricsDesktop-Setup-win-x64-2.3.0.263.exe`
+The original 1672 × 941 master and 1280 × 720 display export exist in the production asset workspace but are not committed to the repository. They are not part of the current installer. The committed 384 × 216 background is a low-resolution preview, not the required production display image.
+
+The asset metadata still says redistribution review is required. The current installer must not be described as a fully rights-cleared public release until that review is recorded.
+
+## Latest passing CI evidence — run #270
+
+**Run:** https://github.com/sky-pixel-Sp/LiricsDisplayDiscord_-SPOTIFY-/actions/runs/46121007225  
+**Commit:** `9039c5f51a7dd507fe65fcc4ff4c4a20db747f96`  
+**Package:** `SkyLyricsDesktop-Setup-win-x64-2.3.0.270.exe`
 
 | Check | Result |
 |---|---:|
@@ -46,35 +53,23 @@
 | Installer artifact upload | Success |
 | Test-results artifact upload | Success |
 
-The TRX contains the 187 executed test outcomes. The new asset-service tests cover stable IDs, actual byte size/hash, dimensions read from a file header, malformed media handling, thumbnail exclusion, missing-root behavior, and preference normalization. The tests do not constitute a real visual/media acceptance test.
+**BuildManifest measurements**
 
-**Installer SHA-256**
+- Published application: 84,612,790 bytes.
+- Installer: 78,905,983 bytes.
+- SHA-256: `e77dae24fe56849a7acf6bb0becdd72d07fcaa65d602c8a6584962f1474c678f`.
 
-`e37f7bdd020ab46a3772c2a568416adb8418cf501e894084d58e0b1818779e49`
+Important: run #270 was built before the thumbnail-integrity correction in commit `fe3f0f6`. Run #271 is the validation build for that correction. Do not treat run #270's installer as containing the corrected thumbnail.
 
-## Size accounting
+## Remaining manual acceptance
 
-All repository media folders are currently empty of qualifying raster/animated files. The locally generated Aurora package is separate from the repository and installer.
-
-| Measurement | Exact bytes | Decimal size | Notes |
-|---|---:|---:|---|
-| Committed source masters | 0 | 0 MB | No source media committed |
-| Committed optimized media variants | 0 | 0 MB | No display/thumb media committed |
-| Local Aurora master PNG (outside repo) | 2,249,034 | 2.249 MB | 1672×941, generated source; not in installer |
-| Local Aurora display WebP (outside repo) | 86,286 | 0.086 MB | 1280×720 derivative; not in installer |
-| Local Aurora thumbnail WebP (outside repo) | 17,662 | 0.018 MB | 480×270 derivative; not in installer |
-| Published application | 84,612,607 | 84.613 MB | CI BuildManifest `appBytes` |
-| Installer EXE | 78,889,626 | 78.890 MB | CI BuildManifest `installerBytes` |
-| Estimated installed application footprint | ~84,612,607 | ~84.613 MB | Published payload estimate only; not measured on a physical device |
-
-The published application/installer sizes are not attributed to an asset library: the current build does not contain the generated Aurora package or the requested media collection.
-
-## Manual acceptance still required
-
-- Install and launch on a physical Windows 11 x64 machine.
+- Install and launch the latest CI artifact on a physical Windows 11 x64 machine.
 - Confirm minimize, maximize, close, focus and window ownership behavior.
-- Verify selected background visibility and contrast in the main player.
-- Test GIF/video playback, pause, hide/resume, Reduced Motion, and missing/corrupt media on-device.
-- Measure idle and playback memory after repeatedly switching high-resolution assets.
-- Verify Focus/Karaoke, Mini Player and Game Mode remain visually correct.
-- Validate actual audio-reactive visualization only after a real audio sample source is implemented and independently tested.
+- Connect to a real Spotify Desktop session; validate start, stop, reconnect, track changes, pause, resume and seek.
+- Test exact match, ambiguous candidate, no lyrics, provider offline, cached and local-file states.
+- Confirm word highlighting only appears with validated word-level source timestamps.
+- Test Focus, Mini Player, Game Mode, tray lifecycle and multi-monitor placement.
+- Inspect visual layouts at 1440 × 900, 1024 × 720 and 900 × 620.
+- Measure idle/playback memory and asset-switching behavior on the reference laptop.
+- Record asset rights, source, dimensions, hashes and redistribution approval for every shipped custom visual.
+- Confirm installer signing status. The current Windows CI workflow does not perform code signing.

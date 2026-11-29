@@ -1,33 +1,44 @@
 # SkyLyrics Desktop 2.3 — Asset License Register
 
-This register is the approval record for files shipped with SkyLyrics Desktop 2.3. An asset must have an identifiable source and a documented redistribution basis before it is included in the installer.
+This register records the provenance and redistribution status of custom assets shipped with SkyLyrics Desktop. A file must have an identifiable source, a documented licence/terms basis, and a verified checksum before it is approved for public redistribution.
 
 ## Approval rules
 
-- Do not add album artwork, commercial illustrations, screenshots, proprietary interface captures, or stock images without documented rights.
-- Keep original master files where source quality permits and record every optimized derivative.
-- Record creator/source, license name or terms URL, attribution requirement, redistribution permission, and a SHA-256 computed from the exact file.
-- An unknown or unverified license is a release blocker for that asset. Do not infer a license from a file extension, visual style, or filename.
-- Font licensing is independent from the license of any image, video, or UI artwork.
+- Do not bundle commercial album artwork, proprietary interface captures, watermarked stock, or third-party illustrations without documented rights.
+- Keep original masters and record every optimized derivative.
+- Record creator/source, terms or licence URL, attribution requirements, redistribution basis, and SHA-256 of the exact bytes.
+- An unknown or unverified redistribution basis is a release blocker for that asset.
+- Do not infer a licence from a file extension, file name, visual style, or the fact that an image was generated.
+- Font licensing is independent from image, video, sound and UI-art licensing.
 
-## Existing repository files
+## Existing repository assets
 
-| Asset group | Current evidence | 2.3 disposition |
+| Group | Current evidence | Disposition |
 |---|---|---|
-| Poppins | Existing OFL notice under `Assets/Fonts/Poppins/OFL.txt` | Retain notice; verify it covers the exact font binary before redistribution |
-| Bebas Neue | Existing OFL notice under `Assets/Fonts/BebasNeue/OFL.txt` | Retain notice; verify it covers the exact font binary before redistribution |
-| Existing SVG backgrounds, textures, icons, logo and note symbols | Present in the 2.2 repository; per-file provenance is not recorded in the audited tree | Do not represent them as newly produced 2.3 raster assets; provenance review remains open |
-| Existing HLSL effect sources | Present in repository as source code | Not multimedia artwork; retain existing source history |
+| Poppins | `Assets/Fonts/Poppins/OFL.txt` exists | Retain notice; verify the exact font binaries and build provenance before redistribution. |
+| Bebas Neue | `Assets/Fonts/BebasNeue/OFL.txt` exists | Retain notice; verify the exact font binaries and build provenance before redistribution. |
+| SVG backgrounds, textures, icons, logo and note symbols | Present in the existing source tree; file-level creator and licence records are not complete | Keep inventoried, but do not describe them as fully provenance-cleared until individual source records are supplied. |
+| HLSL effects | Source files in `Assets/Effects` | Code assets, not media artwork. Retain source history and any applicable notices. |
+| Application ICO | `Assets/SkyLyrics.ico` | Existing app icon; inspect all embedded sizes and add creator/source evidence to the manifest. |
 
-## Generated Aurora Fjord starter asset (not committed)
+## Generated Aurora Fjord asset
 
-A separate starter package was generated in the current production workspace. It contains:
-- Master PNG: 1672×941, 2,249,034 bytes.
-- Display WebP: 1280×720, 86,286 bytes.
-- Thumbnail WebP: 480×270, 17,662 bytes.
+The current metadata file is `src/SkyLyrics.Desktop/Assets/Library/asset-sources.json`. It records:
 
-The package has an exact SHA-256 manifest. It is **not part of the repository, build, installer, or the committed asset catalog**. The asset source is OpenAI image generation, with a prompt authored for SkyLyrics. Before adding it to a public/re-distributable installer, the publisher must record the applicable OpenAI terms version, confirm output ownership/redistribution conditions under those terms and applicable law, and confirm that no third-party rights are implicated. Until that review is recorded in the repository, its status remains **review required**.
+- Source: generated specifically for the SkyLyrics Desktop 2.3 asset production session.
+- Creator: AI-generated original artwork; prompt authored for SkyLyrics.
+- License status: **Generated-output redistribution review required; publisher must verify applicable terms and local law before public redistribution.**
+- Tags: aurora, northern-lights, fjord, night, water, cinematic, background and skylyrics-2.3.
+
+Committed files:
+
+| File | Dimensions | Bytes | SHA-256 | Status |
+|---|---:|---:|---|---|
+| `Backgrounds/aurora-fjord.jpg` | 384 × 216 | 6,710 | `6191043db449c974b625d2ee2d2c23ee1d6b60a1b7e1e390e4eae0d1f3928bcf` | Valid JPEG preview; redistribution review required. |
+| `Thumbnails/backgrounds_aurora-fjord.jpg` | 320 × 180 | 7,795 | `c1c71eeed2dd649fb3feb7c0822d5953fffdd5b48c7bfafed442731c8d2bde00` | Valid optimized derivative; redistribution status follows its source artwork. |
+
+The production workspace also contains a 1672 × 941 master and a 1280 × 720 display export. These are not currently committed to the Git repository or included in the Windows installer. They must be added as original files and their SHA-256 values recorded before the full asset-delivery requirement is satisfied.
 
 ## Release gate
 
-The generated catalog and this register must agree on every shipped file's stable ID, file path, byte size, and SHA-256. Any mismatch fails asset validation. An asset with a pending license review must not be included in a redistributable installer.
+The current metadata does not constitute legal approval. Before a public release, verify the applicable generation terms and local law, document the decision and attribution requirements, and ensure the asset manifest and catalog match every shipped file's path, dimensions, byte size and SHA-256. A pending asset must not be described as rights-cleared.

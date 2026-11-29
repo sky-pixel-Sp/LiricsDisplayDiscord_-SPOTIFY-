@@ -1,56 +1,61 @@
-# SkyLyrics Desktop 2.3 — Asset Inventory (P0)
+# SkyLyrics Desktop 2.3 — Asset Inventory
 
 **Repository:** `sky-pixel-Sp/LiricsDisplayDiscord_-SPOTIFY-`  
-**Base branch:** `feature/skylyrics-2.2-perfecting`  
-**Working branch:** `feature/skylyrics-2.3-real-assets`  
-**Audited base commit:** `f09976d100827e2788d712d329fae41ea39277b1`  
-**Audit date:** 2026-11-28
+**Branch:** `feature/skylyrics-2.3-real-assets`  
+**Audit source commit:** `fe3f0f67c45014d709a185d71926cbb45bc82353`  
+**Audit date:** 2026-11-29
 
 ## Repository facts
 
-The requested 2.3 working branch already existed and pointed to the same commit as the supplied 2.2 baseline. No branch recreation or history rewrite was necessary.
+The solution is a native Windows desktop application:
 
-The solution is a native Windows desktop solution:
-- C# language version 14.
-- .NET 10 Windows target.
+- C# 14 / .NET 10 Windows target.
 - WPF desktop UI.
-- x64 platform target.
-- Existing Windows CI and Inno Setup packaging workflows.
+- x64 target and Windows CI.
+- Existing Inno Setup installer workflow.
+- Existing Windows GSMTC, LRCLIB, SQLite cache and playback scheduler layers.
 
-## Existing asset inventory
+## Existing visual source inventory
 
-| Area | Existing files | Finding |
-|---|---:|---|
-| Backgrounds | 6 SVG | Vector scenes only; not a raster photographic library |
-| Textures | 4 SVG | Vector texture/effect approximations |
-| Notes | 3 SVG | Scalable note symbols |
-| Icons | 10 SVG | Appropriate use of SVG for small UI symbols |
-| Branding | 1 SVG + ICO | Existing application branding |
-| Fonts | Poppins and Bebas Neue license files | OFL notices are present |
-| Effects | 2 HLSL source files | Shader source, not media assets |
-| Animated media | 0 discovered | No GIF/video/sprite loop assets found in the audited tree |
-| Raster background library | 0 discovered | No qualifying PNG/JPEG/WebP photographic masters found |
-| Raster visualizer library | 0 discovered | Existing waveform control is application-rendered |
+| Area | Files / state | Finding |
+|---|---|---|
+| Vector backgrounds | 6 SVG | Aurora, graphite, ocean, splash, sunset and violet scene files. These are vector scenes, not a photographic raster collection. |
+| Vector textures | 4 SVG | Bokeh, grain, light-leak and vignette. |
+| Note symbols | 3 SVG | Blue, mint and violet note symbols. |
+| UI icons | 10 SVG | Activity, audio-lines, file-music, focus, gamepad, headphones, list-music, maximize, panel-bottom and settings. |
+| Branding | 1 logo SVG + 1 ICO | Existing brand files; full logo/mark/wordmark export package and provenance review remain open. |
+| Font notices | 2 OFL text notices | Poppins and Bebas Neue notices exist. The exact bundled font binaries and build-time font provenance still require validation. |
+| Effects | 2 HLSL source files | Grain and chromatic aberration shader sources; not pre-rendered motion assets. |
+| Animated media | 0 committed GIF / MP4 / WebM assets | The asset browser can preview supported media, but no real animated media pack has passed acceptance. |
+| Visualizer artwork | 0 media-based visualizer scenes | Existing waveform is rendered by application code; no real sample-driven media scene pack is committed. |
 
-Counts above are scoped to the audited source tree and file paths, not to generated outputs or developer workspaces.
+## Current raster library
 
-## Existing feature boundaries to preserve
+| Path | Dimensions | Bytes | SHA-256 | State |
+|---|---:|---:|---|---|
+| `src/SkyLyrics.Desktop/Assets/Library/Backgrounds/aurora-fjord.jpg` | 384 × 216 | 6,710 | `6191043db449c974b625d2ee2d2c23ee1d6b60a1b7e1e390e4eae0d1f3928bcf` | Valid JPEG preview; too small to be the production display master. |
+| `src/SkyLyrics.Desktop/Assets/Library/Thumbnails/backgrounds_aurora-fjord.jpg` | 320 × 180 | 7,795 | `c1c71eeed2dd649fb3feb7c0822d5953fffdd5b48c7bfafed442731c8d2bde00` | Valid JPEG; corrected in commit `fe3f0f6`. |
 
-- GSMTC playback session monitoring and playback timeline.
-- LRCLIB/local LRC lookup, parsing, cache, and match validation.
-- `SyncScheduler` and its playback-time anchoring rules.
-- Lyrics focus window, floating player, Game Mode, OBS overlay and Discord presence.
-- User preferences persistence through the existing JSON preference store.
-- Adaptive visual quality and reduced-motion handling.
+The 1672 × 941 original master and 1280 × 720 display export remain outside the repository in the production asset workspace. They must be committed as real files before the library can be considered complete. The current low-resolution JPEG is not a substitute for those variants.
 
-The lyric scheduler must remain the sole authority for lyric position. Backgrounds, visualizer decorations, and animation timers must not feed time or fake audio samples into synchronization.
+## Existing application features to preserve
 
-## Visual research
+- GSMTC playback session monitoring and source identity selection.
+- LRCLIB lookup, parsing, candidate ranking and match validation.
+- Local LRC / Lyricsfile import and SQLite cache.
+- PlaybackClock and SyncScheduler as the sole lyric timing authority.
+- Focus window, Mini Player, Game Mode, OBS overlay and Discord presence.
+- Theme/customization preferences, system tray and global hotkey services.
+- Asset catalog discovery and native WPF Asset Library.
 
-21st.dev inspiration search returned music-player and waveform-player patterns plus a dashboard/sidebar reference. These are design references only. The target remains native WPF; web React/shadcn components are not embedded into the desktop runtime.
+Decorative animations and visualizer effects must never modify lyric timestamps or fabricate audio samples.
+
+## 21st.dev visual research
+
+21st.dev searches returned music-player, music-player-card, waveform-player and synchronized-lyrics patterns, plus welcome and empty-state components. These are visual references only. The product remains native WPF; React/shadcn snippets are not embedded in the desktop runtime. The intended direction remains Premium Editorial Music Interface: calm, readable, restrained, music-focused and non-cyber.
 
 ## Asset readiness
 
-P0 found no repository-resident raster or animated media suitable for the 2.3 library. A newly generated aurora landscape candidate exists in the current production workspace, but it has not yet been committed to this repository and is therefore excluded from the catalog and package-size accounting.
+P0 inventory is documented. P1 is still partial: one valid low-resolution raster preview and one valid thumbnail are in the repository. The master/display pair, full original background collection, onboarding and empty-state illustrations, motion media, a complete asset manifest and approved redistribution records remain outstanding.
 
-No claim is made that 4K masters, animation loops, or a 150–250 MB library exist at this point.
+No claim is made that a multi-background 4K master library, animation pack, or 150–250 MB media collection exists.
