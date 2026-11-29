@@ -4,6 +4,8 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
+using MediaBrush = System.Windows.Media.Brush;
+using MediaBrushes = System.Windows.Media.Brushes;
 using SkyLyrics.Application.Playback;
 using SkyLyrics.Application.Settings;
 using SkyLyrics.Desktop.Services;
@@ -73,10 +75,10 @@ public partial class OnboardingWindow : Window
         BackButton.Visibility = _step == 0 ? Visibility.Collapsed : Visibility.Visible;
         ContinueButton.Content = _step == 2 ? "FINISH" : "CONTINUE";
 
-        var active = (Brush)FindResource("AccentBrush");
-        var selectedBackground = (Brush)FindResource("AccentSoftBrush");
-        var border = (Brush)FindResource("PanelBorder");
-        var muted = (Brush)FindResource("MutedText");
+        var active = (MediaBrush)FindResource("AccentBrush");
+        var selectedBackground = (MediaBrush)FindResource("AccentSoftBrush");
+        var border = (MediaBrush)FindResource("PanelBorder");
+        var muted = (MediaBrush)FindResource("MutedText");
         SetStepIndicator(StepOneIndicator, _step == 0, active, selectedBackground, border, muted);
         SetStepIndicator(StepTwoIndicator, _step == 1, active, selectedBackground, border, muted);
         SetStepIndicator(StepThreeIndicator, _step == 2, active, selectedBackground, border, muted);
@@ -93,13 +95,13 @@ public partial class OnboardingWindow : Window
     private static void SetStepIndicator(
         Border indicator,
         bool isActive,
-        Brush active,
-        Brush activeBackground,
-        Brush border,
-        Brush muted)
+        MediaBrush active,
+        MediaBrush activeBackground,
+        MediaBrush border,
+        MediaBrush muted)
     {
         indicator.BorderBrush = isActive ? active : border;
-        indicator.Background = isActive ? activeBackground : Brushes.Transparent;
+        indicator.Background = isActive ? activeBackground : MediaBrushes.Transparent;
         if (indicator.Child is StackPanel stack &&
             stack.Children.FirstOrDefault() is TextBlock number)
         {
@@ -117,11 +119,11 @@ public partial class OnboardingWindow : Window
     private void RenderThemeChoice(Border option, bool selected)
     {
         option.BorderBrush = selected
-            ? (Brush)FindResource("AccentBrush")
-            : (Brush)FindResource("PanelBorder");
+            ? (MediaBrush)FindResource("AccentBrush")
+            : (MediaBrush)FindResource("PanelBorder");
         option.Background = selected
-            ? (Brush)FindResource("AccentSoftBrush")
-            : (Brush)FindResource("PanelBackgroundRaised");
+            ? (MediaBrush)FindResource("AccentSoftBrush")
+            : (MediaBrush)FindResource("PanelBackgroundRaised");
         option.BorderThickness = selected ? new Thickness(2) : new Thickness(1);
     }
 
