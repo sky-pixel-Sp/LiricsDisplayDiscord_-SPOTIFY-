@@ -42,7 +42,8 @@ public sealed class LyricsService : ILyricsService
             if (cached is not null)
             {
                 var validation = LyricsMatchValidator.Validate(signature, cached.Document);
-                if (validation.IsMatch)
+                var timingValidation = LyricsTimingQualityValidator.Validate(cached.Document, signature.Duration);
+                if (validation.IsMatch && timingValidation.IsValid)
                 {
                     return new LyricsLookupResult(
                         cached.Document,
@@ -51,10 +52,11 @@ public sealed class LyricsService : ILyricsService
                         cached.ProviderId);
                 }
 
+                var rejectionReason = validation.IsMatch ? timingValidation.Reason : validation.Reason;
                 _logger.LogWarning(
                     "Ignoring cached lyrics for {TrackTitle}: {ValidationReason}.",
                     signature.Title,
-                    validation.Reason);
+                    rejectionReason);
 
                 if (_cache is ILyricsLibrary library)
                 {
@@ -95,6 +97,16 @@ public sealed class LyricsService : ILyricsService
                 "Rejecting LRCLIB exact result for {TrackTitle}: {ValidationReason}.",
                 signature.Title,
                 providerValidation.Reason);
+            return null;
+        }
+
+        var providerTimingValidation = LyricsTimingQualityValidator.Validate(result.Document, signature.Duration);
+        if (!providerTimingValidation.IsValid)
+        {
+            _logger.LogWarning(
+                "Rejecting LRCLIB timed lyrics for {TrackTitle}: {ValidationReason}.",
+                signature.Title,
+                providerTimingValidation.Reason);
             return null;
         }
 
@@ -142,12 +154,14 @@ public sealed class LyricsService : ILyricsService
         ArgumentNullException.ThrowIfNull(candidate);
 
         var validation = LyricsMatchValidator.Validate(signature, candidate.Result.Document);
-        if (!validation.IsMatch)
+        var timingValidation = LyricsTimingQualityValidator.Validate(candidate.Result.Document, signature.Duration);
+        if (!validation.IsMatch || !timingValidation.IsValid)
         {
+            var rejectionReason = validation.IsMatch ? timingValidation.Reason : validation.Reason;
             _logger.LogWarning(
                 "Rejecting manually selected lyrics candidate for {TrackTitle}: {ValidationReason}.",
                 signature.Title,
-                validation.Reason);
+                rejectionReason);
             return null;
         }
 
