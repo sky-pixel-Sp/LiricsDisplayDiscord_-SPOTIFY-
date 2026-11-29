@@ -1,7 +1,7 @@
 # SkyLyrics Desktop — Asset Manifest
 
 **Branch:** `feature/skylyrics-2.3-real-assets`  
-**Source commit:** `fe3f0f67c45014d709a185d71926cbb45bc82353`  
+**Source commit:** `1ce8bd6d9ac5c0448a5fe63f0cb57627c11b4421`  
 **Status:** Partial inventory; public redistribution review remains open.
 
 ## Verified raster files
@@ -13,14 +13,25 @@
 
 Both files inherit the generated-artwork provenance and pending redistribution review recorded in `Assets/Library/asset-sources.json`.
 
+## Verified vector illustrations
+
+| File | Type / viewBox | Used by | Packaging / provenance |
+|---|---|---|---|
+| `src/SkyLyrics.Desktop/Assets/Illustrations/Onboarding/welcome.svg` | SVG · 640 × 480 | First-run Welcome screen | WPF Resource; original project-specific vector illustration; redistribution review required. |
+| `src/SkyLyrics.Desktop/Assets/Illustrations/Onboarding/connect.svg` | SVG · 640 × 480 | First-run Connect to Spotify screen | WPF Resource; original project-specific vector illustration; redistribution review required. |
+| `src/SkyLyrics.Desktop/Assets/Illustrations/Onboarding/appearance.svg` | SVG · 640 × 480 | First-run Choose your look screen | WPF Resource; original project-specific vector illustration; redistribution review required. |
+
 ## Required assets not yet committed
 
 - Aurora Fjord original master, 1672 × 941.
 - Aurora Fjord display export, 1280 × 720.
 - Additional original photographic / editorial background themes and their display / thumbnail derivatives.
-- Onboarding illustrations for Welcome, Connect to Spotify and Choose your look.
 - Empty-state illustrations for disconnected Spotify, no lyrics, provider offline, empty library and no imported files.
 - Complete brand package: logo and compact mark exports, horizontal/stacked wordmarks and brand sheet.
+- Share-card templates and motion review exports.
+- Real GIF / MP4 / WebM media files for animation preview validation.
+- Empty-state illustrations for disconnected Spotify, no lyrics, provider offline, empty library and no imported files.
+- Complete brand package exports: compact mark, horizontal/stacked wordmarks and brand sheet.
 - Share-card templates and motion review exports.
 - Real GIF / MP4 / WebM media files for animation preview validation.
 - Complete per-file provenance and licence records for legacy vector art, font binaries and any new media.

@@ -21,6 +21,16 @@ This register records the provenance and redistribution status of custom assets 
 | HLSL effects | Source files in `Assets/Effects` | Code assets, not media artwork. Retain source history and any applicable notices. |
 | Application ICO | `Assets/SkyLyrics.ico` | Existing app icon; inspect all embedded sizes and add creator/source evidence to the manifest. |
 
+## Original onboarding SVG artwork
+
+The following source files were authored specifically for SkyLyrics Desktop's native first-run flow:
+
+- `Assets/Illustrations/Onboarding/welcome.svg`
+- `Assets/Illustrations/Onboarding/connect.svg`
+- `Assets/Illustrations/Onboarding/appearance.svg`
+
+They are original 640 × 480 vector compositions and do not contain Spotify logos, album covers or third-party brand marks. Their provenance is the project source history and the onboarding implementation commit. Public redistribution approval is still subject to the project's final licence and release review; this register does not claim legal clearance.
+
 ## Generated Aurora Fjord asset
 
 The current metadata file is `src/SkyLyrics.Desktop/Assets/Library/asset-sources.json`. It records:

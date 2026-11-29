@@ -4,7 +4,7 @@
 **Specification:** User-provided `SkyLyrics Desktop — Master Product, UX, UI & Real-Assets Plan`  
 **Repository:** `sky-pixel-Sp/LiricsDisplayDiscord_-SPOTIFY-`  
 **Working branch:** `feature/skylyrics-2.3-real-assets`  
-**Audited source commit:** `fe3f0f67c45014d709a185d71926cbb45bc82353`
+**Audited source commit:** `1ce8bd6d9ac5c0448a5fe63f0cb57627c11b4421`
 
 This document separates features confirmed in source from features that are partial, missing or not yet accepted on a real Windows device. A passing compile or unit-test run is not evidence that every product workflow is complete.
 
@@ -22,14 +22,17 @@ This document separates features confirmed in source from features that are part
 | Synchronization | PlaybackClock and SyncScheduler coordinate lyric state against playback time | Implemented foundation; real Spotify seek/pause/resume acceptance open |
 | Secondary display windows | Lyrics Focus and Floating / Mini Player WPF windows exist | Partial; multi-monitor and lifecycle acceptance open |
 | Library / import | Cached lyric Library and local LRC / Lyricsfile import paths exist | Partial; favourites, collections and association UX need completion |
-| Settings / diagnostics | Settings and Diagnostics windows exist | Partial; Settings still exposes extra Discord and OBS configuration beyond the locked v1 scope |
+| Settings / diagnostics | Settings and Diagnostics windows exist; Dark, Light and Follow Windows are available | Partial; Settings still exposes extra Discord and OBS configuration beyond the locked v1 scope |
 | Asset browser | AssetCatalogService and AssetLibraryWindow support file discovery, metadata, preview, favorites, apply/reset | Implemented foundation; media collection and device acceptance open |
 
 ## 2. Material gaps against the master plan
 
 ### Product flow and navigation
 
-- The required three-screen first-run onboarding is not present in the source tree.
+- The three-screen first-run onboarding now exists as a native WPF flow: Welcome, Connect to Spotify, and Choose your look. It uses three original SVG illustrations, reads Spotify availability from the GSMTC session inventory, provides an Open Spotify action, supports Skip, and persists completion.
+- New local profiles show onboarding when no settings file exists. Existing settings files deserialize as onboarding-complete so upgrades are not interrupted.
+- Dark, Light and Follow Windows are available in onboarding and Settings. Follow Windows reads the Windows app-theme preference and listens for system preference changes.
+- The onboarding source compiles and the automated test suite passes; manual first-run visual and physical-device acceptance remains open.
 - The required five primary destinations (Home, Lyrics, Library, Word Sync Studio, Settings) are not reflected by the current sidebar.
 - The current sidebar exposes many separate tools at once, including Focus, Mini Player, Game Mode, Asset Library, import actions, Diagnostics and sync offset. Diagnostics should become a Settings subsection.
 - The disconnected-state promise requires a clear **Open Spotify** action and a current, non-stale state. The current source needs explicit verification against that acceptance criterion.
@@ -44,7 +47,7 @@ This document separates features confirmed in source from features that are part
 ### Real-asset and visual system
 
 - The repository contains one low-resolution raster preview (384 × 216) and one valid thumbnail (320 × 180); the original master (1672 × 941) and display (1280 × 720) exports are not committed.
-- The asset package does not yet include the planned set of original backgrounds, onboarding illustrations, empty-state illustrations, share-card templates or actual GIF/video media.
+- Three original onboarding illustrations are committed and used by the first-run flow. The asset package still lacks the planned full background collection, empty-state illustrations, share-card templates and actual GIF/video media.
 - Existing vector assets and shader sources provide a foundation, but file-level provenance and licence records are incomplete for part of the legacy set.
 - The Aurora Fjord generated-output redistribution review is still marked required. This is not legal clearance.
 - A full `ASSET_MANIFEST.md` and catalog now exist, but only the explicitly verified files are marked as such.
@@ -63,18 +66,18 @@ This document separates features confirmed in source from features that are part
 
 ## 3. Asset and build facts
 
-- Latest passing build: Windows CI #270, commit `9039c5f51a7dd507fe65fcc4ff4c4a20db747f96`.
-- Test result: 187 / 187 passed; 0 failed, errors or timeouts.
-- Installer: `SkyLyricsDesktop-Setup-win-x64-2.3.0.270.exe`.
-- Installer size: 78,905,983 bytes.
-- Installer SHA-256: `e77dae24fe56849a7acf6bb0becdd72d07fcaa65d602c8a6584962f1474c678f`.
-- The installer from run #270 predates the corrected thumbnail in commit `fe3f0f6`. Windows CI #271 is the validation build for the correction.
+- Latest passing build: Windows CI #275, commit `1ce8bd6d9ac5c0448a5fe63f0cb57627c11b4421`.
+- Test result: 190 / 190 passed; 0 failed, errors or timeouts.
+- Installer: `SkyLyricsDesktop-Setup-win-x64-2.3.0.275.exe`.
+- Installer size: 78,918,532 bytes.
+- Installer SHA-256: `347b934d522db99e5c359bb81bd4231c9633b082c367d92e89e6466b0648d3e8`.
+- Run #275 includes the corrected Aurora thumbnail, first-run onboarding and Follow Windows theme behavior.
 - The current low-resolution background and thumbnail must not be described as the full production asset package.
 
 ## 4. Recommended implementation order
 
 1. **Close P1 — real assets and provenance.** Commit the real 1672 × 941 master and 1280 × 720 display export, regenerate the thumbnail, expand the background collection, and finish file-level manifest / rights review.
-2. **Rework information architecture and onboarding.** Add the three-screen first-run flow and consolidate the main navigation into the five specified destinations. Move diagnostics and advanced tools into their appropriate secondary locations.
+2. **Rework information architecture.** The three-screen first-run onboarding is implemented. Consolidate the main navigation into the five specified destinations and move diagnostics and advanced tools into their appropriate secondary locations.
 3. **Build the real Word Sync Studio.** Add timeline-driven word marking, seek/replay, nudge, undo/redo, validation and faithful preview without audio capture or fabricated timing.
 4. **Finish responsive and accessibility behavior.** Validate 1440 × 900, 1024 × 720 and 900 × 620; collapse navigation and reduce artwork before clipping lyric text; test Reduced Motion, contrast, keyboard and text scaling.
 5. **Complete acceptance.** Run manual Spotify session, lyrics correctness, install/upgrade/uninstall, multi-monitor, memory and visual checks on Windows 11 x64. Record evidence before declaring a public release.

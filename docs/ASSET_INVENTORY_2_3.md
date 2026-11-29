@@ -2,7 +2,7 @@
 
 **Repository:** `sky-pixel-Sp/LiricsDisplayDiscord_-SPOTIFY-`  
 **Branch:** `feature/skylyrics-2.3-real-assets`  
-**Audit source commit:** `fe3f0f67c45014d709a185d71926cbb45bc82353`  
+**Audit source commit:** `1ce8bd6d9ac5c0448a5fe63f0cb57627c11b4421`  
 **Audit date:** 2026-11-29
 
 ## Repository facts
@@ -24,6 +24,7 @@ The solution is a native Windows desktop application:
 | Note symbols | 3 SVG | Blue, mint and violet note symbols. |
 | UI icons | 10 SVG | Activity, audio-lines, file-music, focus, gamepad, headphones, list-music, maximize, panel-bottom and settings. |
 | Branding | 1 logo SVG + 1 ICO | Existing brand files; full logo/mark/wordmark export package and provenance review remain open. |
+| Onboarding illustrations | 3 original SVG | Welcome, Connect to Spotify and Choose your look; 640 × 480 viewBox, embedded as WPF resources. |
 | Font notices | 2 OFL text notices | Poppins and Bebas Neue notices exist. The exact bundled font binaries and build-time font provenance still require validation. |
 | Effects | 2 HLSL source files | Grain and chromatic aberration shader sources; not pre-rendered motion assets. |
 | Animated media | 0 committed GIF / MP4 / WebM assets | The asset browser can preview supported media, but no real animated media pack has passed acceptance. |
@@ -54,8 +55,18 @@ Decorative animations and visualizer effects must never modify lyric timestamps 
 
 21st.dev searches returned music-player, music-player-card, waveform-player and synchronized-lyrics patterns, plus welcome and empty-state components. These are visual references only. The product remains native WPF; React/shadcn snippets are not embedded in the desktop runtime. The intended direction remains Premium Editorial Music Interface: calm, readable, restrained, music-focused and non-cyber.
 
+## Onboarding source assets
+
+The native first-run window uses three committed SVG illustrations:
+
+- `src/SkyLyrics.Desktop/Assets/Illustrations/Onboarding/welcome.svg`
+- `src/SkyLyrics.Desktop/Assets/Illustrations/Onboarding/connect.svg`
+- `src/SkyLyrics.Desktop/Assets/Illustrations/Onboarding/appearance.svg`
+
+Each has a 640 × 480 viewBox and is included as a WPF resource. The window is shown only when no local settings file existed on first launch. Its connection state comes from the real GSMTC session inventory; the app does not fabricate a Spotify connection state.
+
 ## Asset readiness
 
-P0 inventory is documented. P1 is still partial: one valid low-resolution raster preview and one valid thumbnail are in the repository. The master/display pair, full original background collection, onboarding and empty-state illustrations, motion media, a complete asset manifest and approved redistribution records remain outstanding.
+P0 inventory is documented. The three onboarding illustrations are now in the repository and used by the first-run flow. P1 is still partial: one valid low-resolution raster preview and one valid thumbnail are in the repository. The master/display pair, full original background collection, empty-state illustrations, motion media, a complete asset manifest and approved redistribution records remain outstanding.
 
 No claim is made that a multi-background 4K master library, animation pack, or 150–250 MB media collection exists.
