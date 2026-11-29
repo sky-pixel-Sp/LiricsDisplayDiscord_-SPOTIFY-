@@ -164,6 +164,10 @@ public sealed class SyncSchedulerTests
 
         scheduler.UpdatePlayback(Snapshot(time, TimeSpan.FromSeconds(1.95), PlaybackStatus.Playing), PlaybackSessionChangeKind.PlaybackChanged);
 
+        Assert.Equal("First", scheduler.Current.ActiveLine?.Text);
+        Assert.Equal(0, scheduler.Current.ActiveLineIndex);
+
+        time.Advance(TimeSpan.FromMilliseconds(50));
         Assert.Equal("Second", scheduler.Current.ActiveLine?.Text);
         Assert.Equal(1, scheduler.Current.ActiveLineIndex);
     }
