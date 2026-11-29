@@ -10,10 +10,13 @@ using Microsoft.Win32;
 using SkyLyrics.Application.Playback;
 using SkyLyrics.Core.Lyrics;
 using SkyLyrics.Core.Playback;
+using SkyLyrics.Core.Scene;
 using SkyLyrics.Infrastructure.Lyrics;
 using Button = System.Windows.Controls.Button;
 using Control = System.Windows.Controls.Control;
 using ProgressBar = System.Windows.Controls.ProgressBar;
+using OpenFileDialog = Microsoft.Win32.OpenFileDialog;
+using SaveFileDialog = Microsoft.Win32.SaveFileDialog;
 using Color = System.Windows.Media.Color;
 using FontFamily = System.Windows.Media.FontFamily;
 using HorizontalAlignment = System.Windows.HorizontalAlignment;
@@ -487,10 +490,10 @@ public sealed class WordSyncStudioWindow : Window
     {
         _selectedLineText.Text = _selectedLine is null
             ? "Choose a lyric line"
-            : $"{(_selectedLine.Start is { } start ? FormatTime(start) : "Not timed")}  ·  {_selectedLine.Text}";
+            : $"{(_selectedLine.Start is { } lineStart ? FormatTime(lineStart) : "Not timed")}  ·  {_selectedLine.Text}";
         _selectedWordText.Text = _selectedWord is null
             ? "Choose a word chip on the left"
-            : $"{(_selectedWord.Start is { } start ? FormatTime(start) : "Not timed")}  ·  “{_selectedWord.Text}”";
+            : $"{(_selectedWord.Start is { } wordStart ? FormatTime(wordStart) : "Not timed")}  ·  “{_selectedWord.Text}”";
     }
 
     private void UpdateCompletion()
