@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-11-29T04:35:00Z",
+  "assets": [
+    {
+      "id": "backgrounds/aurora-fjord",
+      "name": "aurora fjord",
+      "category": "Backgrounds",
+      "relativePath": "Backgrounds/aurora-fjord.jpg",
+      "extension": ".jpg",
+      "fileSizeBytes": 6710,
+      "width": 384,
+      "height": 216,
+      "frameCount": 1,
+      "durationSeconds": null,
+      "source": "Generated specifically for the SkyLyrics Desktop 2.3 asset production session",
+      "creator": "AI-generated original artwork; prompt authored for SkyLyrics",
+      "license": "Generated-output redistribution review required; publisher must verify applicable terms and local law before public redistribution",
+      "sha256": "6191043db449c974b625d2ee2d2c23ee1d6b60a1b7e1e390e4eae0d1f3928bcf",
+      "tags": [
+        "aurora",
+        "northern-lights",
+        "fjord",
+        "night",
+        "water",
+        "cinematic",
+        "background",
+        "skylyrics-2.3"
+      ],
+      "validationWarning": null
+    }
+  ]
+}
