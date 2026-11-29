@@ -1,7 +1,7 @@
 # SkyLyrics Desktop — Asset Manifest
 
 **Branch:** `feature/skylyrics-2.3-real-assets`  
-**Source commit:** `1ce8bd6d9ac5c0448a5fe63f0cb57627c11b4421`  
+**Source commit:** `b5e175776161d8d4cc342748e90a25786786ffec`  
 **Status:** Partial inventory; public redistribution review remains open.
 
 ## Verified raster files

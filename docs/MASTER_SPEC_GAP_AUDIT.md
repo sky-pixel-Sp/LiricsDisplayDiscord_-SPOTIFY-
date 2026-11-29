@@ -4,7 +4,7 @@
 **Specification:** User-provided `SkyLyrics Desktop — Master Product, UX, UI & Real-Assets Plan`  
 **Repository:** `sky-pixel-Sp/LiricsDisplayDiscord_-SPOTIFY-`  
 **Working branch:** `feature/skylyrics-2.3-real-assets`  
-**Audited source commit:** `1ce8bd6d9ac5c0448a5fe63f0cb57627c11b4421`
+**Audited source commit:** `b5e175776161d8d4cc342748e90a25786786ffec`
 
 This document separates features confirmed in source from features that are partial, missing or not yet accepted on a real Windows device. A passing compile or unit-test run is not evidence that every product workflow is complete.
 
@@ -39,10 +39,14 @@ This document separates features confirmed in source from features that are part
 
 ### Word Sync Studio
 
-- `LyricsEditorWindow` is a text-based LRC editor with validation and export.
-- It is not a timeline-based word timing studio.
-- Missing requirements include mark-word against the playback timeline, seek/replay, nudge, undo/redo, selected-word inspection, monotonic ordering validation and preview using the actual player animation.
-- Word highlight must remain disabled unless valid source or user-authored word timestamps exist.
+- A new native WPF `WordSyncStudioWindow` now exists and is reachable from the main sidebar. It imports local `.lrc`, `.yaml`, `.yml` and `.lyrics` files.
+- The displayed editing clock is derived from the selected GSMTC `PlaybackSnapshot` and a monotonic `Stopwatch` interpolation while playback is confirmed Playing. Timing actions are disabled when the live source/track does not match the document metadata.
+- The editor can mark a line start, mark a selected word, mark the next unmarked word, nudge a word by ±50 ms, undo/redo, inspect selected line/word timing, seek to a measured word, replay a measured line, and issue play/pause commands to the selected media session.
+- A new `IPlaybackSessionController` contract and `WindowsMediaSessionMonitor` adapter expose seek/play/pause through GSMTC. These commands operate on the selected media session; the app does not capture or analyze audio.
+- `LyricsFileSerializer` exports the Lyricsfile 1.0 schema and validates line/word timestamp ordering. Missing word timestamps remain missing; new word end times are left null rather than inferred. Partial word timing preserves the original line text.
+- Four new serializer tests cover measured timestamp round-trip, partial word timing, missing line-start rejection and non-monotonic word rejection. The full Windows CI run #280 passes 194/194 tests.
+- Remaining: preview with the exact same player word animation, guided first-time mode, a keyboard shortcut for marking words, a draggable timeline scrubber, and manual testing against an installed Spotify Desktop session on Windows 11.
+- Word highlighting in the normal player must remain disabled unless valid source or user-authored word timestamps exist.
 
 ### Real-asset and visual system
 
@@ -66,19 +70,19 @@ This document separates features confirmed in source from features that are part
 
 ## 3. Asset and build facts
 
-- Latest passing build: Windows CI #275, commit `1ce8bd6d9ac5c0448a5fe63f0cb57627c11b4421`.
-- Test result: 190 / 190 passed; 0 failed, errors or timeouts.
-- Installer: `SkyLyricsDesktop-Setup-win-x64-2.3.0.275.exe`.
-- Installer size: 78,918,532 bytes.
-- Installer SHA-256: `347b934d522db99e5c359bb81bd4231c9633b082c367d92e89e6466b0648d3e8`.
-- Run #275 includes the corrected Aurora thumbnail, first-run onboarding and Follow Windows theme behavior.
+- Latest passing build: Windows CI #280, commit `b5e175776161d8d4cc342748e90a25786786ffec`.
+- Test result: 194 / 194 passed; 0 failed, errors or timeouts.
+- Installer: `SkyLyricsDesktop-Setup-win-x64-2.3.0.280.exe`.
+- Installer size: 78,936,639 bytes.
+- Installer SHA-256: `fe818a76d01d19fef30b6902878bcb26219bd00ae08669dbea9eb1994c86218d`.
+- Run #280 includes the corrected Aurora thumbnail, first-run onboarding, Follow Windows theme support and Word Sync Studio foundation.
 - The current low-resolution background and thumbnail must not be described as the full production asset package.
 
 ## 4. Recommended implementation order
 
 1. **Close P1 — real assets and provenance.** Commit the real 1672 × 941 master and 1280 × 720 display export, regenerate the thumbnail, expand the background collection, and finish file-level manifest / rights review.
 2. **Rework information architecture.** The three-screen first-run onboarding is implemented. Consolidate the main navigation into the five specified destinations and move diagnostics and advanced tools into their appropriate secondary locations.
-3. **Build the real Word Sync Studio.** Add timeline-driven word marking, seek/replay, nudge, undo/redo, validation and faithful preview without audio capture or fabricated timing.
+3. **Complete Word Sync Studio.** Timeline-driven word marking, seek/replay, nudge, undo/redo, validation and Lyricsfile 1.0 export now exist. Add preview with the same player word animation, guided mode and a keyboard shortcut for marking; then complete manual Windows/Spotify acceptance without audio capture or fabricated timing.
 4. **Finish responsive and accessibility behavior.** Validate 1440 × 900, 1024 × 720 and 900 × 620; collapse navigation and reduce artwork before clipping lyric text; test Reduced Motion, contrast, keyboard and text scaling.
 5. **Complete acceptance.** Run manual Spotify session, lyrics correctness, install/upgrade/uninstall, multi-monitor, memory and visual checks on Windows 11 x64. Record evidence before declaring a public release.
 

@@ -2,7 +2,7 @@
 
 **Repository:** `sky-pixel-Sp/LiricsDisplayDiscord_-SPOTIFY-`  
 **Branch:** `feature/skylyrics-2.3-real-assets`  
-**Audit source commit:** `1ce8bd6d9ac5c0448a5fe63f0cb57627c11b4421`  
+**Audit source commit:** `b5e175776161d8d4cc342748e90a25786786ffec`  
 **Audit date:** 2026-11-29
 
 ## Repository facts
