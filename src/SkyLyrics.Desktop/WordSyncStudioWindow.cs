@@ -1029,7 +1029,7 @@ public sealed class WordSyncStudioWindow : Window
             instrumental: false,
             lines,
             _sourceDocument?.PlainText,
-            _sourceDocument?.Diagnostics,
+            _sourceDocument?.Diagnostics.ToArray(),
             _sourceDocument?.Language);
     }
 
