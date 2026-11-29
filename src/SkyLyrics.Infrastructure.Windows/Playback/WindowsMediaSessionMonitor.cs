@@ -15,7 +15,7 @@ namespace SkyLyrics.Infrastructure.Windows.Playback;
 /// shared playback clock. Browser sessions remain labelled as browser sessions because
 /// GSMTC does not expose a reliable website identity.
 /// </summary>
-public sealed class WindowsMediaSessionMonitor : BackgroundService, ISelectablePlaybackSessionSource
+public sealed class WindowsMediaSessionMonitor : BackgroundService, ISelectablePlaybackSessionSource, IPlaybackSessionController
 {
     private static readonly TimeSpan InitialReconnectDelay = TimeSpan.FromSeconds(2);
     private static readonly TimeSpan MaximumReconnectDelay = TimeSpan.FromSeconds(30);
@@ -54,6 +54,80 @@ public sealed class WindowsMediaSessionMonitor : BackgroundService, ISelectableP
     public event EventHandler? AvailableSessionsChanged;
 
     public IReadOnlyList<PlaybackSessionDescriptor> AvailableSessions => Volatile.Read(ref _availableSessions);
+
+    public Task<bool> TrySeekAsync(TimeSpan position, CancellationToken cancellationToken = default)
+    {
+        if (position < TimeSpan.Zero)
+        {
+            return Task.FromResult(false);
+        }
+
+        return ExecuteSelectedSessionCommandAsync(
+            async (session, snapshot, token) =>
+            {
+                if (snapshot.MinSeekTime is { } minimum && position < minimum ||
+                    snapshot.MaxSeekTime is { } maximum && position > maximum)
+                {
+                    return false;
+                }
+
+                return await session.TryChangePlaybackPositionAsync(position.Ticks)
+                    .AsTask(token)
+                    .ConfigureAwait(false);
+            },
+            PlaybackSessionChangeKind.TimelineChanged,
+            cancellationToken);
+    }
+
+    public Task<bool> TryPlayAsync(CancellationToken cancellationToken = default) =>
+        ExecuteSelectedSessionCommandAsync(
+            async (session, _, token) =>
+                await session.TryPlayAsync().AsTask(token).ConfigureAwait(false),
+            PlaybackSessionChangeKind.PlaybackChanged,
+            cancellationToken);
+
+    public Task<bool> TryPauseAsync(CancellationToken cancellationToken = default) =>
+        ExecuteSelectedSessionCommandAsync(
+            async (session, _, token) =>
+                await session.TryPauseAsync().AsTask(token).ConfigureAwait(false),
+            PlaybackSessionChangeKind.PlaybackChanged,
+            cancellationToken);
+
+    private async Task<bool> ExecuteSelectedSessionCommandAsync(
+        Func<GlobalSystemMediaTransportControlsSession, PlaybackSnapshot, CancellationToken, Task<bool>> command,
+        PlaybackSessionChangeKind refreshKind,
+        CancellationToken cancellationToken)
+    {
+        ArgumentNullException.ThrowIfNull(command);
+        bool succeeded;
+
+        await _refreshGate.WaitAsync(cancellationToken).ConfigureAwait(false);
+        try
+        {
+            var session = _activeSession;
+            var snapshot = Current;
+            if (session is null || snapshot is null)
+            {
+                return false;
+            }
+
+            succeeded = await command(session, snapshot, cancellationToken).ConfigureAwait(false);
+        }
+        finally
+        {
+            _refreshGate.Release();
+        }
+
+        if (succeeded && !cancellationToken.IsCancellationRequested)
+        {
+            await RefreshSelectedSessionAsync(
+                refreshKind,
+                refreshMediaProperties: false,
+                cancellationToken).ConfigureAwait(false);
+        }
+
+        return succeeded;
+    }
 
     protected override async Task ExecuteAsync(CancellationToken stoppingToken)
     {

@@ -41,3 +41,14 @@ public interface ISelectablePlaybackSessionSource : IPlaybackSessionSource
 
     event EventHandler? AvailableSessionsChanged;
 }
+
+/// <summary>
+/// Optional playback transport controls exposed by a media-session adapter.
+/// Commands always target the selected live session and never capture or inspect audio.
+/// </summary>
+public interface IPlaybackSessionController
+{
+    Task<bool> TrySeekAsync(TimeSpan position, CancellationToken cancellationToken = default);
+    Task<bool> TryPlayAsync(CancellationToken cancellationToken = default);
+    Task<bool> TryPauseAsync(CancellationToken cancellationToken = default);
+}

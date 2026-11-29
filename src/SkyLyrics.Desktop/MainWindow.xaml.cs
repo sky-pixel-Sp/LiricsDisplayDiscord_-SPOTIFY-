@@ -31,6 +31,7 @@ public partial class MainWindow : Window
     private LibraryWindow? _libraryWindow;
     private VisualStudioWindow? _visualStudioWindow;
     private AssetLibraryWindow? _assetLibraryWindow;
+    private WordSyncStudioWindow? _wordSyncStudioWindow;
     private bool _isFullscreen;
     private WindowState _restoreWindowState;
     private WindowStyle _restoreWindowStyle;
@@ -96,6 +97,7 @@ public partial class MainWindow : Window
             StopGrainJitter();
             StopNoteMotion(resetTransforms: true);
             _windowModes.CloseAuxiliaryWindows();
+            _wordSyncStudioWindow?.Close();
             if (System.Windows.Application.Current is { Dispatcher.HasShutdownStarted: false })
                 Dispatcher.BeginInvoke(new Action(() => System.Windows.Application.Current?.Shutdown()));
         };
@@ -456,6 +458,33 @@ public partial class MainWindow : Window
         }
 
         Trace.TraceWarning("Selected SkyLyrics background asset was not found: {0}", selectedAssetId);
+    }
+
+    private void OpenWordSyncStudio_Click(object sender, RoutedEventArgs e)
+    {
+        if (_wordSyncStudioWindow is { IsVisible: true })
+        {
+            _wordSyncStudioWindow.Activate();
+            return;
+        }
+
+        var window = new WordSyncStudioWindow(
+            _playbackSource,
+            _viewModel.ActiveLyricsDocument,
+            _playbackSource.Current?.Track)
+        {
+            Owner = this
+        };
+        _wordSyncStudioWindow = window;
+        window.Closed += (_, _) =>
+        {
+            if (ReferenceEquals(_wordSyncStudioWindow, window))
+            {
+                _wordSyncStudioWindow = null;
+            }
+        };
+        window.Show();
+        window.Activate();
     }
 
     private void OpenVisualStudio_Click(object sender, RoutedEventArgs e)
